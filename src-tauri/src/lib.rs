@@ -243,13 +243,13 @@ pub fn run() {
             excluir_arquivo
         ])
         .setup(|app| {
-            if let Some(monitor) = app.primary_monitor()? {
-                let size = monitor.size();
-                let w = (size.width as f64 * 0.8) as u32;
-                let h = (size.height as f64 * 0.8) as u32;
-                let x = ((size.width as f64 - w as f64) / 2.0) as i32;
-                let y = ((size.height as f64 - h as f64) / 2.0) as i32;
-                if let Some(window) = app.get_webview_window("main") {
+            if let Some(window) = app.get_webview_window("main") {
+                if let Ok(Some(monitor)) = app.primary_monitor() {
+                    let size = monitor.size();
+                    let w = (size.width as f64 * 0.8) as u32;
+                    let h = (size.height as f64 * 0.8) as u32;
+                    let x = ((size.width as f64 - w as f64) / 2.0) as i32;
+                    let y = ((size.height as f64 - h as f64) / 2.0) as i32;
                     window.set_size(tauri::Size::Physical(tauri::PhysicalSize {
                         width: w,
                         height: h,
@@ -257,8 +257,8 @@ pub fn run() {
                     window.set_position(tauri::Position::Physical(
                         tauri::PhysicalPosition { x, y },
                     ))?;
-                    window.show()?;
                 }
+                window.show()?;
             }
             Ok(())
         })
